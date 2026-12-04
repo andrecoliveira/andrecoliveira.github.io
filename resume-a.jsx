@@ -1,6 +1,9 @@
-// Variation A — Editorial Serif
+// Variation A — Editorial Serif (ATUALIZADO)
 // Big serif display + Inter sans. Magazine-like, generous whitespace.
 // Props: { lang, theme, density, heroVariant, timelineVariant, accent }
+// Atualizações: posicionamento Senior Staff / Tech Lead Frontend & Mobile,
+// seção de Skills de volta, nova seção de Projetos (RESUME.projects),
+// links de Skills e Projetos na navegação.
 
 function ResumeEditorialSerif({
   lang = 'en',
@@ -53,9 +56,7 @@ function ResumeEditorialSerif({
       position: 'sticky',
       top: 0,
       zIndex: 50,
-      background: isDark
-        ? 'color-mix(in oklch, ' + bg + ' 88%, transparent)'
-        : 'color-mix(in oklch, ' + bg + ' 88%, transparent)',
+      background: 'color-mix(in oklch, ' + bg + ' 88%, transparent)',
       backdropFilter: 'blur(12px)',
       WebkitBackdropFilter: 'blur(12px)',
     },
@@ -268,11 +269,55 @@ function ResumeEditorialSerif({
       fontWeight: 500,
     },
     profLevel: {
-      fontSize: 12,
       color: dim,
       fontStyle: 'italic',
       fontFamily: "'Instrument Serif', serif",
       fontSize: 15,
+    },
+    // Projects (novo)
+    projectList: {
+      display: 'grid',
+      gap: compact ? 48 : 72,
+    },
+    projectItem: {
+      padding: compact ? 32 : 48,
+      background: panel,
+      borderRadius: 2,
+    },
+    projectHeader: {
+      display: 'grid',
+      gridTemplateColumns: '180px 1fr',
+      gap: 40,
+      marginBottom: 16,
+      alignItems: 'baseline',
+    },
+    projectPeriod: {
+      fontSize: 13,
+      color: dim,
+      letterSpacing: 0.3,
+      fontFeatureSettings: '"tnum"',
+      paddingTop: 8,
+    },
+    projectName: {
+      fontFamily: "'Instrument Serif', 'Times New Roman', serif",
+      fontSize: 40,
+      fontWeight: 400,
+      letterSpacing: -0.8,
+      lineHeight: 1.1,
+      marginBottom: 8,
+    },
+    projectRole: {
+      fontSize: 15,
+      color: accent,
+      fontWeight: 500,
+      marginBottom: 16,
+    },
+    projectDesc: {
+      fontSize: 16,
+      color: dim,
+      lineHeight: 1.65,
+      maxWidth: 680,
+      marginBottom: 20,
     },
     timelineClassic: {
       position: 'relative',
@@ -466,11 +511,11 @@ function ResumeEditorialSerif({
           <h1 style={{ ...styles.displayLead, fontSize: 'clamp(48px, 7vw, 112px)' }}>
             {lang === 'pt' ? (
               <>
-                Do <span style={styles.accentWord}>system design</span> à produção.
+                Do <span style={styles.accentWord}>system design</span> à produção — liderança técnica em Frontend e Mobile.
               </>
             ) : (
               <>
-                From <span style={styles.accentWord}>system design</span> to production.
+                From <span style={styles.accentWord}>system design</span> to production — technical leadership in Frontend &amp; Mobile.
               </>
             )}
           </h1>
@@ -483,13 +528,13 @@ function ResumeEditorialSerif({
           <h1 style={{ ...styles.displayLead, fontSize: 'clamp(56px, 8vw, 132px)' }}>
             {lang === 'pt' ? (
               <>
-                <span style={styles.italicWord}>Engenheiro</span> front-end<br/>
-                & <span style={styles.accentWord}>designer</span>.
+                <span style={styles.italicWord}>Senior Staff</span> engineer<br/>
+                &amp; <span style={styles.accentWord}>Tech Lead</span>.
               </>
             ) : (
               <>
-                <span style={styles.italicWord}>Front-end</span> engineer<br/>
-                & <span style={styles.accentWord}>designer</span>.
+                <span style={styles.italicWord}>Senior Staff</span> engineer<br/>
+                &amp; <span style={styles.accentWord}>Tech Lead</span>.
               </>
             )}
           </h1>
@@ -503,11 +548,105 @@ function ResumeEditorialSerif({
     return (
       <>
         <h1 style={styles.displayLead}>
-          <span style={styles.italicWord}>{roles[0]}</span>&<br/>
-          <span>{roles[1]}</span>&<br/>
+          <span style={styles.italicWord}>{roles[0]}</span>&amp;<br/>
+          <span>{roles[1]}</span><br/>
           <span style={styles.accentWord}>{roles[2]}.</span>
         </h1>
       </>
+    );
+  };
+
+  const renderSkills = () => (
+    <>
+      <div style={styles.skillsGrid}>
+        {RESUME.skillGroups[lang].map((group, i) => (
+          <div key={i} style={styles.skillGroup}>
+            <div style={styles.skillGroupTitle}>
+              <span style={styles.skillGroupNumber}>{String(i + 1).padStart(2, '0')}</span>
+              {group.title}
+            </div>
+            <div style={styles.chips}>
+              {group.items.map((item, j) => (
+                <span key={j} style={styles.chip} className="rs-chip">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {RESUME.skillLevels && (
+        <div style={styles.proficiency}>
+          <div style={styles.profTitle}>{L.proficiency}</div>
+          <div style={styles.profGrid}>
+            {RESUME.skillLevels.map((s, i) => (
+              <div key={i} style={styles.profItem}>
+                <span style={styles.profName}>{s.name}</span>
+                <span style={styles.profLevel}>{lang === 'pt' ? s.pt : s.level}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  const renderBullets = (bullets) => (
+    <ul style={{
+      listStyle: 'none',
+      padding: 0,
+      margin: '16px 0 20px',
+      display: 'grid',
+      gap: 10,
+    }}>
+      {bullets.map((b, k) => (
+        <li key={k} style={{
+          display: 'grid',
+          gridTemplateColumns: '16px 1fr',
+          gap: 10,
+          fontSize: 15,
+          lineHeight: 1.6,
+          color: dim,
+        }}>
+          <span style={{ color: accent, fontWeight: 700, lineHeight: 1.6 }}>—</span>
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const renderProjects = () => {
+    if (!RESUME.projects || !RESUME.projects.length) return null;
+    return (
+      <div style={styles.projectList}>
+        {RESUME.projects.map((proj, i) => (
+          <article key={i} style={styles.projectItem}>
+            <div style={styles.projectHeader}>
+              <div style={styles.projectPeriod}>
+                {lang === 'pt' ? proj.periodPt : proj.period}
+              </div>
+              <div>
+                <div style={styles.projectName}>{proj.name}</div>
+                <div style={styles.projectRole}>{proj.role[lang]}</div>
+              </div>
+            </div>
+            <p style={styles.projectDesc}>{proj.description[lang]}</p>
+            {proj.bullets && proj.bullets[lang] && renderBullets(proj.bullets[lang])}
+            <div style={styles.expSkills}>
+              {proj.skills.map((s, j) => (
+                <span key={j} style={styles.expSkill}>{s}</span>
+              ))}
+            </div>
+            {proj.links && proj.links.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
+                {proj.links.map((link, j) => (
+                  <a key={j} href={link.url} target="_blank" rel="noopener" style={{ color: accent, fontSize: 13, fontWeight: 500, textDecoration: 'none' }}>
+                    {link.label[lang]} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     );
   };
 
@@ -516,11 +655,7 @@ function ResumeEditorialSerif({
       return (
         <div style={styles.denseList}>
           {RESUME.experience.map((exp, i) => (
-            <div
-              key={i}
-              style={styles.denseRow}
-              className="rs-dense-row"
-            >
+            <div key={i} style={styles.denseRow} className="rs-dense-row">
               <div style={styles.densePeriod}>{lang === 'pt' ? exp.periodPt : exp.period}</div>
               <div>
                 <div style={styles.denseCompany}>{exp.company}</div>
@@ -548,33 +683,7 @@ function ResumeEditorialSerif({
                 <div style={styles.expCompany}>{exp.company}</div>
                 <div style={styles.expRole}>{exp.role[lang]}</div>
                 <p style={styles.expDesc}>{exp.description[lang]}</p>
-                {exp.bullets && exp.bullets[lang] && (
-                  <ul style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: '16px 0 20px',
-                    display: 'grid',
-                    gap: 10,
-                  }}>
-                    {exp.bullets[lang].map((b, k) => (
-                      <li key={k} style={{
-                        display: 'grid',
-                        gridTemplateColumns: '16px 1fr',
-                        gap: 10,
-                        fontSize: 15,
-                        lineHeight: 1.6,
-                        color: dim,
-                      }}>
-                        <span style={{
-                          color: accent,
-                          fontWeight: 700,
-                          lineHeight: 1.6,
-                        }}>—</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {exp.bullets && exp.bullets[lang] && renderBullets(exp.bullets[lang])}
                 <div style={styles.expSkills}>
                   {exp.skills.map((s, j) => (
                     <span key={j} style={styles.expSkill}>{s}</span>
@@ -607,7 +716,9 @@ function ResumeEditorialSerif({
         <div style={styles.brand}>André Oliveira</div>
         <div style={styles.navLinks}>
           <a style={styles.navLink} className="rs-navlink" href="#about">{L.about}</a>
+          <a style={styles.navLink} className="rs-navlink" href="#skills">{L.skills}</a>
           <a style={styles.navLink} className="rs-navlink" href="#experience">{L.experience}</a>
+          <a style={styles.navLink} className="rs-navlink" href="#projects">{L.projects}</a>
           <a style={styles.navLink} className="rs-navlink" href="#education">{L.education}</a>
           <a style={styles.navLink} className="rs-navlink" href="#languages">{L.languages}</a>
           <div
@@ -668,17 +779,35 @@ function ResumeEditorialSerif({
 
       {/* Hero */}
       <section id="home">
+        <div style={styles.availableBadge}>
+          <span style={styles.availableDot}></span>
+          {RESUME.hero.available[lang]} · {lang === 'pt' ? 'Remoto' : 'Remote'}
+        </div>
         {renderHero()}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: compact ? 40 : 56, alignItems: 'center' }}>
           <a href={lang === 'pt' ? 'resume_pt.pdf' : 'resume_en.pdf'} target="_blank" rel="noopener" download style={styles.downloadBtn} className="rs-download">
             {L.downloadPDF}
           </a>
-          <a href={`https://${RESUME.github}`} target="_blank" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 22px', borderRadius: 999, border: `1px solid ${rule}`, color: fg, textDecoration: 'none', fontSize: 13, fontWeight: 500, letterSpacing: 0.3, transition: 'all 0.2s' }} className="rs-hero-link">
+          <a href={`https://${RESUME.github}`} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 22px', borderRadius: 999, border: `1px solid ${rule}`, color: fg, textDecoration: 'none', fontSize: 13, fontWeight: 500, letterSpacing: 0.3, transition: 'all 0.2s' }} className="rs-hero-link">
             GitHub
           </a>
-          <a href={`https://${RESUME.linkedin}`} target="_blank" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 22px', borderRadius: 999, border: `1px solid ${rule}`, color: fg, textDecoration: 'none', fontSize: 13, fontWeight: 500, letterSpacing: 0.3, transition: 'all 0.2s' }} className="rs-hero-link">
+          <a href={`https://${RESUME.linkedin}`} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 22px', borderRadius: 999, border: `1px solid ${rule}`, color: fg, textDecoration: 'none', fontSize: 13, fontWeight: 500, letterSpacing: 0.3, transition: 'all 0.2s' }} className="rs-hero-link">
             LinkedIn
           </a>
+        </div>
+        <div style={styles.heroMeta}>
+          <div style={styles.metaItem}>
+            <div style={styles.metaLabel}>{L.basedIn}</div>
+            <div style={styles.metaValue}>{RESUME.location[lang]}</div>
+          </div>
+          <div style={styles.metaItem}>
+            <div style={styles.metaLabel}>{L.since}</div>
+            <div style={styles.metaValue}>2008 · {RESUME.yearsOfExperience}+ {lang === 'pt' ? 'anos' : 'years'}</div>
+          </div>
+          <div style={styles.metaItem}>
+            <div style={styles.metaLabel}>{lang === 'pt' ? 'Foco' : 'Focus'}</div>
+            <div style={styles.metaValue}>React · React Native · Next.js</div>
+          </div>
         </div>
       </section>
 
@@ -720,12 +849,20 @@ function ResumeEditorialSerif({
       </section>
 
       {/* Skills */}
-      {/* Skills section removed */}
+      <section id="skills" style={styles.section}>
+        <div style={styles.sectionLabel}>
+          <span style={styles.sectionNumber}>02</span> — {L.skills}
+        </div>
+        <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 56, letterSpacing: -1.2, lineHeight: 1.05, marginBottom: 64, maxWidth: 900 }}>
+          {L.skillsSub}
+        </div>
+        {renderSkills()}
+      </section>
 
       {/* Experience */}
       <section id="experience" style={styles.section}>
         <div style={styles.sectionLabel}>
-          <span style={styles.sectionNumber}>02</span> — {L.experience}
+          <span style={styles.sectionNumber}>03</span> — {L.experience}
         </div>
         <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 56, letterSpacing: -1.2, lineHeight: 1.05, marginBottom: 64, maxWidth: 900 }}>
           {L.experienceSub}
@@ -733,10 +870,21 @@ function ResumeEditorialSerif({
         {renderTimeline()}
       </section>
 
+      {/* Projects */}
+      <section id="projects" style={styles.section}>
+        <div style={styles.sectionLabel}>
+          <span style={styles.sectionNumber}>04</span> — {L.projects}
+        </div>
+        <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 56, letterSpacing: -1.2, lineHeight: 1.05, marginBottom: 64, maxWidth: 900 }}>
+          {L.projectsSub}
+        </div>
+        {renderProjects()}
+      </section>
+
       {/* Education */}
       <section id="education" style={{ ...styles.section }}>
         <div style={styles.sectionLabel}>
-          <span style={styles.sectionNumber}>03</span> — {L.education}
+          <span style={styles.sectionNumber}>05</span> — {L.education}
         </div>
         <div style={{ display: 'grid', gap: compact ? 32 : 48 }}>
           {RESUME.education[lang].map((edu, i) => (
@@ -756,7 +904,7 @@ function ResumeEditorialSerif({
       {/* Languages */}
       <section id="languages" style={{ ...styles.section, paddingBottom: compact ? 120 : 200 }}>
         <div style={styles.sectionLabel}>
-          <span style={styles.sectionNumber}>04</span> — {L.languages}
+          <span style={styles.sectionNumber}>06</span> — {L.languages}
         </div>
         <div style={{ display: 'grid', gap: compact ? 24 : 36 }}>
           {RESUME.languages[lang].map((l, i) => (
