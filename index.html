@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>André Oliveira — Resume</title>
+<title>André Oliveira — Senior Staff Software Engineer | Tech Lead Frontend &amp; Mobile</title>
+<meta name="description" content="Senior Staff Software Engineer e Tech Lead Frontend &amp; Mobile com mais de 18 anos em React, React Native, Next.js e TypeScript." />
+<meta name="author" content="André Oliveira" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -60,9 +62,39 @@
     `;
   }
 
-  // The built-in PT/EN toggle inside resume-a.jsx calls window.__setLang.
-  // Keep that working by re-rendering on change.
-  let currentLang = CONFIG.lang;
+  function detectDefaultLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'pt' || q === 'en') return q;
+      const saved = localStorage.getItem('ao-resume-lang');
+      if (saved === 'pt' || saved === 'en') return saved;
+    } catch {}
+    const nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    if (nav.startsWith('en')) return 'en';
+    return 'pt';
+  }
+
+  let currentLang = detectDefaultLang();
+
+  function applyDocumentLang(lang) {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    if (window.RESUME && RESUME.meta) {
+      document.title = RESUME.meta.title[lang];
+      let meta = document.querySelector('meta[name="description"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'description';
+        document.head.appendChild(meta);
+      }
+      meta.content = RESUME.meta.description[lang];
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {}
+  }
 
   function render() {
     const props = {
@@ -73,6 +105,7 @@
       timelineVariant: CONFIG.timelineVariant,
       accent: CONFIG.accent,
     };
+    applyDocumentLang(currentLang);
     const mountA = document.getElementById('mount-a');
     if (!mountA._root) mountA._root = ReactDOM.createRoot(mountA);
     mountA._root.render(<ResumeEditorialSerif {...props} />);
@@ -80,16 +113,11 @@
   }
 
   window.__setLang = (val) => {
+    if (val !== 'pt' && val !== 'en') return;
     currentLang = val;
     try { localStorage.setItem('ao-resume-lang', val); } catch {}
     render();
   };
-
-  // Restore saved language preference (user's last PT/EN choice)
-  try {
-    const saved = localStorage.getItem('ao-resume-lang');
-    if (saved === 'pt' || saved === 'en') currentLang = saved;
-  } catch {}
 
   render();
 </script>
