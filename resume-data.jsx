@@ -1,5 +1,32 @@
 // Shared content — bilingual PT/EN, aligned with resume PDF/HTML (source of truth)
 
+const SEU_PORTEIRO_LINKS = [
+  {
+    url: "https://www.seuporteiroapp.com.br/",
+    label: { en: "Website", pt: "Site" },
+    ariaLabel: {
+      en: "Seu Porteiro — open official website in a new tab",
+      pt: "Seu Porteiro — abrir site oficial em nova aba",
+    },
+  },
+  {
+    url: "https://play.google.com/store/apps/details?id=com.andreoliveira.seuporteiro",
+    label: { en: "Google Play", pt: "Google Play" },
+    ariaLabel: {
+      en: "Seu Porteiro — open on Google Play in a new tab",
+      pt: "Seu Porteiro — abrir no Google Play em nova aba",
+    },
+  },
+  {
+    url: "https://apps.apple.com/br/app/seu-porteiro-mobile/id6748035598",
+    label: { en: "App Store", pt: "App Store" },
+    ariaLabel: {
+      en: "Seu Porteiro — open on the App Store in a new tab",
+      pt: "Seu Porteiro — abrir na App Store em nova aba",
+    },
+  },
+];
+
 const RESUME = {
   name: "André Oliveira",
   email: "coliveira.andre@gmail.com",
@@ -146,6 +173,7 @@ const RESUME = {
         ],
       },
       skills: ["React Native", "Expo (EAS)", "PWA", "Web Push", "Next.js", "React", "TypeScript", "Supabase (Postgres, Auth, Realtime)", "pgvector", "Node.js", "Vercel", "Sentry"],
+      links: SEU_PORTEIRO_LINKS,
     },
     {
       name: "ID Magalu",
@@ -251,6 +279,7 @@ const RESUME = {
         ],
       },
       skills: ["React Native", "Expo (EAS)", "PWA", "Web Push", "Next.js", "React", "TypeScript", "Supabase (Postgres, Auth, Realtime)", "pgvector", "Node.js", "Vercel", "Sentry"],
+      links: SEU_PORTEIRO_LINKS,
     },
     {
       company: "Moray AI",

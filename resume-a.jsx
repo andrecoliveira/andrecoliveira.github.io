@@ -480,6 +480,34 @@ function ResumeEditorialSerif({
       cursor: 'pointer',
       transition: 'transform 0.2s, box-shadow 0.2s',
     },
+    externalLinks: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 10,
+      marginTop: 20,
+    },
+    externalLink: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      minHeight: 44,
+      padding: '10px 18px',
+      borderRadius: 999,
+      border: `1px solid ${rule}`,
+      color: fg,
+      textDecoration: 'none',
+      fontSize: 13,
+      fontWeight: 500,
+      letterSpacing: 0.3,
+      transition: 'all 0.2s',
+    },
+    externalLinkMark: {
+      fontSize: 12,
+      lineHeight: 1,
+      color: dim,
+      fontFamily: "'Inter', sans-serif",
+    },
   };
 
   // Hero variations
@@ -579,6 +607,32 @@ function ResumeEditorialSerif({
     </ul>
   );
 
+  const renderExternalLinks = (links) => {
+    if (!links || !links.length) return null;
+    return (
+      <div style={styles.externalLinks} className="rs-external-links">
+        {links.map((link, j) => {
+          const label = link.label[lang];
+          const aria = link.ariaLabel ? link.ariaLabel[lang] : label;
+          return (
+            <a
+              key={j}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={aria}
+              style={styles.externalLink}
+              className="rs-external-link rs-hero-link"
+            >
+              {label}
+              <span className="rs-external-link-mark" style={styles.externalLinkMark} aria-hidden="true">↗</span>
+            </a>
+          );
+        })}
+      </div>
+    );
+  };
+
   const renderProjects = () => {
     if (!RESUME.projects || !RESUME.projects.length) return null;
     return (
@@ -601,15 +655,7 @@ function ResumeEditorialSerif({
                 <span key={j} style={styles.expSkill}>{s}</span>
               ))}
             </div>
-            {proj.links && proj.links.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
-                {proj.links.map((link, j) => (
-                  <a key={j} href={link.url} target="_blank" rel="noopener" style={{ color: accent, fontSize: 13, fontWeight: 500, textDecoration: 'none' }}>
-                    {link.label[lang]} ↗
-                  </a>
-                ))}
-              </div>
-            )}
+            {renderExternalLinks(proj.links)}
           </article>
         ))}
       </div>
@@ -655,6 +701,7 @@ function ResumeEditorialSerif({
                     <span key={j} style={styles.expSkill}>{s}</span>
                   ))}
                 </div>
+                {renderExternalLinks(exp.links)}
               </div>
             </div>
           </div>
@@ -673,6 +720,8 @@ function ResumeEditorialSerif({
         .rs-a .rs-footer-link:hover { color: ${accent} !important; }
         .rs-a .rs-download:hover { transform: translateY(-1px); box-shadow: 0 8px 24px ${accent}55; }
         .rs-a .rs-hero-link:hover { border-color: ${accent}; color: ${accent}; transform: translateY(-1px); }
+        .rs-a .rs-external-link:focus-visible { outline: 2px solid ${accent}; outline-offset: 3px; }
+        .rs-a .rs-external-link:hover .rs-external-link-mark { color: ${accent}; }
         .rs-a .rs-fade { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
         .rs-a .rs-fade.rs-in { opacity: 1; transform: translateY(0); }
         @media (max-width: 960px) {
